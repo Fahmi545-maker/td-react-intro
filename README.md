@@ -1,73 +1,105 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# TD React – Introduction à React avec Vite
 
-Currently, two official plugins are available:
+## Présentation du projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+j'ai réalisé ce projet de **TD React.js** afin de découvrir les bases du développement d’une application web avec **React** et **Vite**, et  d’apprendre à créer des composants, gérer l’état avec les hooks (`useState`, `useEffect`), manipuler des données JSON, et déployer une application sur **GitHub Pages**.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Fonctionnalités principales
 
-## Expanding the ESLint configuration
+1. **Affichage d’un message personnalisé** :
+   Le composant principal `App.tsx` affiche un message de bienvenue avec mon nom.
+2. **Gestion d’un compteur** :
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+   * Un état `compteur` initialisé à 0.
+   * Un bouton “+” pour incrémenter la valeur.
+   * Un bouton “Réinitialiser” pour remettre le compteur à zéro.
+   * Le titre de la page est mis à jour à chaque modification du compteur grâce au hook `useEffect`.
+3. **Importation et affichage de données JSON** :
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+   * Un fichier `SuperHeros.json` contient une liste de super-héros.
+   * L’application affiche le nombre total de super-héros ainsi que leurs noms.
+4. **Recherche dynamique** :
+   Un champ de saisie permet de filtrer la liste des super-héros selon le nom tapé.
+5. **Mise en ligne du projet** :
+   Le projet est déployé avec **GitHub Pages** à l’adresse suivante :
+   [https://fahmi545-maker.github.io/td-react-intro/](https://fahmi545-maker.github.io/td-react-intro/)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Technologies utilisées
+
+* **React.js** : pour la création des composants.
+* **Vite** : pour la configuration et le lancement rapide du projet.
+* **TypeScript** : pour un code plus sûr et typé.
+* **HTML / CSS** : pour la structure et la mise en forme.
+* **GitHub Pages** : pour le déploiement du site.
+
+---
+
+## Installation et exécution du projet
+
+### 1. Cloner le projet
+
+```bash
+git clone https://github.com/Fahmi545-maker/td-react-intro.git
+cd td-react-intro
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Installer les dépendances
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
+
+### 3. Lancer le serveur de développement
+
+```bash
+npm run dev
+```
+
+Le projet sera accessible à l’adresse : [http://localhost:5173](http://localhost:5173)
+
+### 4. Construire la version finale
+
+```bash
+npm run build
+```
+
+### 5. Déployer sur GitHub Pages
+
+```bash
+npm run deploy
+```
+
+---
+
+## Structure du projet
+
+```
+td-react-intro/
+├── public/
+├── src/
+│   ├── App.tsx
+│   ├── SuperHeros.json
+│   ├── main.tsx
+│   └── index.css
+├── package.json
+├── vite.config.ts
+└── tsconfig.json
+```
+
+---
+
+## Objectif pédagogique
+
+Ce TD m’a permis de comprendre :
+
+* comment créer et structurer une application React,
+* comment utiliser les hooks `useState` et `useEffect`,
+* comment importer et afficher des données JSON,
+* et comment déployer une application web avec Vite sur GitHub Pages.
+
+---
